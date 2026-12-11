@@ -41,8 +41,7 @@ void Core::Features::cSilentAim::HookSilent( ) {
 			);
 			if ( !Ped ) { continue; }
 
-			D3DXVECTOR3 HeadPos = Ped->GetBonePosDefault( 0 );
-			HeadPos.z += 0.65f; // offset root bone to approximate head height
+			D3DXVECTOR3 HeadPos = Core::SDK::Game::GetHeadPos( Ped );
 			D3DXVECTOR2 HeadToScreen = Core::SDK::Game::WorldToScreen( HeadPos );
 
 			if ( Core::SDK::Game::IsOnScreen( HeadToScreen ) ) {
