@@ -34,29 +34,15 @@ void Core::Features::cEsp::Draw( )
 		if ( Cfg->IgnoreNPCs && PedType != 2 && !IsLocalPlayer )
 			continue;
 
-		if ( IsFriend )
-			Cfg->SkeletonCol = ImColor( 0 , 255 , 0 , 200 );
-		else
-			Cfg->SkeletonCol = ImColor( 255 , 255 , 255 , 200 );
+		ImColor drawSkeletonColor = IsFriend ? ImColor( Cfg->FriendCol ) : ImColor( Cfg->SkeletonCol );
+		bool isDead = ( PedType == 2 ) ? ( Health > 400.f || Health <= 101.f ) : ( Health > 200.f || Health <= 1.f );
+		if ( isDead )
+			drawSkeletonColor = ImColor( 255 , 0 , 0 , 200 );
 
+		D3DXVECTOR3 HeadPos = Core::SDK::Game::GetHeadPos( Ped );
+		D3DXVECTOR2 EntityTop = Core::SDK::Game::WorldToScreen( HeadPos + D3DXVECTOR3( 0, 0, 0.1f ) ); //Head
 
-		if ( PedType == 2 ) {
-			if ( Health > 400.f || Health <= 101.f ) {
-				Cfg->SkeletonCol = ImColor( 255 , 0 , 0 , 200 );
-			}
-		}
-		else {
-			if ( Health > 200.f || Health <= 1.f ) {
-				Cfg->SkeletonCol = ImColor( 255 , 0 , 0 , 200 );
-			}
-		}
-
-		D3DXVECTOR3 HeadPos = Ped->GetBonePosDefault( 0 );
-		D3DXVECTOR2 EntityTop = Core::SDK::Game::WorldToScreen( HeadPos + D3DXVECTOR3( 0, 0, 0.2 ) ); //Head
-
-		D3DXVECTOR2 EntityBottom = Core::SDK::Game::WorldToScreen(
-			Ped->GetBonePosDefault( 8 ) - ( g_Offsets.CurrentBuild >= 2802 ? D3DXVECTOR3( 0, 0, 2 ) : D3DXVECTOR3( 0, 0, 1.2 ) ) //Abdomen
-		);
+		D3DXVECTOR2 EntityBottom = Core::SDK::Game::WorldToScreen( Ped->GetPos( ) - D3DXVECTOR3( 0, 0, 0.1f ) ); //Feet
 
 
 		if ( !Core::SDK::Game::IsOnScreen( EntityTop ) || !Core::SDK::Game::IsOnScreen( EntityBottom ) )
@@ -191,12 +177,12 @@ void Core::Features::cEsp::Draw( )
 			Skeleton.Arg1 = Mem.Read<D3DXMATRIX>( Mem.Read<uintptr_t>( Skeleton.m_pSkeleton + 0x8 ) );
 			Skeleton.Arg2 = Mem.Read<uintptr_t>( Skeleton.m_pSkeleton + 0x18 );
 
-			ImColor skeletonColor = Cfg->SkeletonCol;
+			ImColor skeletonColor = drawSkeletonColor;
 			ImColor FriendColor = Cfg->FriendCol;
 
 			D3DXVECTOR3 PelvisPos = Core::SDK::Game::GetBonePosComplex( Ped , SKEL_Pelvis , Skeleton );
 			D3DXVECTOR3 NeckPos = Core::SDK::Game::GetBonePosComplex( Ped , SKEL_Neck_1 , Skeleton );
-			//D3DXVECTOR3 HeadPos = Core::SDK::Game::GetBonePosComplex( Ped , SKEL_Head , Skeleton );
+			D3DXVECTOR3 SkeletonHeadPos = Core::SDK::Game::GetBonePosComplex( Ped , SKEL_Head , Skeleton );
 			D3DXVECTOR3 LeftClaviclePos = Core::SDK::Game::GetBonePosComplex( Ped , SKEL_L_Clavicle , Skeleton );
 			D3DXVECTOR3 RightClaviclePos = Core::SDK::Game::GetBonePosComplex( Ped , SKEL_R_Clavicle , Skeleton );
 			D3DXVECTOR3 LeftUperarmPos = Core::SDK::Game::GetBonePosComplex( Ped , SKEL_L_UpperArm , Skeleton );
@@ -214,7 +200,7 @@ void Core::Features::cEsp::Draw( )
 
 			D3DXVECTOR2 Pelvis = Core::SDK::Game::WorldToScreen( PelvisPos );
 			D3DXVECTOR2 Neck = Core::SDK::Game::WorldToScreen( NeckPos );
-			//D3DXVECTOR2 Head = Core::SDK::Game::WorldToScreen( HeadPos );
+			D3DXVECTOR2 SkeletonHead = Core::SDK::Game::WorldToScreen( SkeletonHeadPos );
 			D3DXVECTOR2 LeftClavicle = Core::SDK::Game::WorldToScreen( LeftClaviclePos );
 			D3DXVECTOR2 RightClavicle = Core::SDK::Game::WorldToScreen( RightClaviclePos );
 			D3DXVECTOR2 LeftUperarm = Core::SDK::Game::WorldToScreen( LeftUperarmPos );
@@ -240,7 +226,7 @@ void Core::Features::cEsp::Draw( )
 				Core::SDK::Game::IsOnScreen( RightCalf );
 			if ( skeletonOnScreen ) {
 
-			//DrawList->AddLine( ImVec2( Neck.x , Neck.y ) , ImVec2( Head.x , Head.y ) , skeletonColor , 0.70 );
+			DrawList->AddLine( ImVec2( Neck.x , Neck.y ) , ImVec2( SkeletonHead.x , SkeletonHead.y ) , skeletonColor , 0.70 );
 			DrawList->AddLine( ImVec2( Neck.x , Neck.y ) , ImVec2( Pelvis.x , Pelvis.y ) , skeletonColor , 0.70 );
 
 			// Ombros (clavículas)
@@ -274,7 +260,7 @@ void Core::Features::cEsp::Draw( )
 					if ( CircleValue <= 10 ) { CircleValue = Height / 20; }
 
 					ImVec2 center( head_screen_pos.x, head_screen_pos.y );
-					DrawList->AddCircle( center, CircleValue, Cfg->SkeletonCol, 999, 1.5 );
+					DrawList->AddCircle( center, CircleValue, drawSkeletonColor, 999, 1.5 );
 				}
 			}
 		}

@@ -57,7 +57,10 @@ void Core::Features::cSilentAim::HookSilent( ) {
 					}
 
 					bool Miss = g_Config.SilentAim->MissChance > Utils::GenRandomInt( 0 , 100 );
-					auto FinalPos = Miss ? HeadPos + D3DXVECTOR3( 0.0 , 0.4 , 0 ) : HeadPos + D3DXVECTOR3( 0 , 0 , 0.08 );
+					float missAngle = ( float ) Utils::GenRandomInt( 0 , 628 ) / 100.f;
+					float missDist = ( float ) Utils::GenRandomInt( 30 , 60 ) / 100.f;
+					D3DXVECTOR3 missOffset( std::cos( missAngle ) * missDist , std::sin( missAngle ) * missDist , 0.f );
+					auto FinalPos = Miss ? HeadPos + missOffset : HeadPos + D3DXVECTOR3( 0.f , 0.f , 0.08f );
 
 					memcpy( SilentAimShell.data( ) + 3 , &FinalPos.x , sizeof( float ) );
 					memcpy( SilentAimShell.data( ) + 10 , &FinalPos.y , sizeof( float ) );
@@ -89,7 +92,7 @@ void Core::Features::cSilentAim::HookSilent( ) {
 			}
 		}
 
-		std::this_thread::sleep_for( std::chrono::nanoseconds( 10 ) );
+		std::this_thread::sleep_for( std::chrono::milliseconds( 1 ) );
 	}
 }
 
@@ -108,5 +111,5 @@ auto Core::Features::cCustomSilent::ChangeConfig( int Feature , int Value , bool
 	else if ( Feature == 2 ) {
 		ChangeMissChance( Value );
 	}
-	std::this_thread::sleep_for( std::chrono::nanoseconds( 10 ) );
+	std::this_thread::sleep_for( std::chrono::milliseconds( 1 ) );
 }

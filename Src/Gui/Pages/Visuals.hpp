@@ -48,10 +48,10 @@ namespace Visuals {
 						Custom::CheckBox( xorstr( "Display Weapon Info" ) , &g_Config.ESP->WeaponName );
 						Custom::CheckBox( xorstr( "Display Distance" ) , &g_Config.ESP->DistanceFromMe );
 
-						// Custom::CheckBox(xorstr("Head Circle"), &g_Config.ESP->HeadCircle);
+						Custom::CheckBox( xorstr( "Head Circle" ) , &g_Config.ESP->HeadCircle );
 						Custom::CheckBox( xorstr( "Health Indicator" ) , &g_Config.ESP->HealthBar );
 						Custom::CheckBox( xorstr( "Armor Indicator" ) , &g_Config.ESP->ArmorBar );
-						// Custom::CheckBox(xorstr("Snaplines"), &g_Config.ESP->SnapLines);
+						Custom::CheckBox( xorstr( "Snaplines" ) , &g_Config.ESP->SnapLines );
 
 						Custom::CheckboxWithKey( xorstr( "Friend Identifier" ) , &g_Config.ESP->FriendsMarker , true , [ ] {
 							static int KeyMode = 1;
@@ -61,21 +61,9 @@ namespace Visuals {
 						Custom::CheckBox( xorstr( "Show Local Player" ) , &g_Config.ESP->ShowLocalPlayer );
 						Custom::CheckBox( xorstr( "Filter Dead Entities" ) , &g_Config.ESP->IgnoreDead );
 						Custom::CheckBox( xorstr( "Exclude NPCs" ) , &g_Config.ESP->IgnoreNPCs );
-						/*							Custom::CheckBox( xorstr( "Show LocalPlayer" ) , &g_Config.ESP->ShowLocalPlayer );
-							Custom::CheckBox( xorstr( "Ignore Dead" ) , &g_Config.ESP->IgnoreDead );
-							Custom::CheckBox( xorstr( "Ignore NPCs" ) , &g_Config.ESP->IgnoreNPCs );
-							// Lista de opções
-
-							ImGui::Combo( "Health Bar Position" , &g_Config.ESP->HealthBarState , barPositions , IM_ARRAYSIZE( barPositions ) );
-
-							ImGui::Combo( "Armor Bar Position" , &g_Config.ESP->ArmorBarState , barPositions , IM_ARRAYSIZE( barPositions ) );
-
-							ImGui::Combo( "UserName Position" , &g_Config.ESP->UserNamesState , namePositions , IM_ARRAYSIZE( namePositions ) );
-
-							ImGui::SliderInt( xorstr( "Max Distance" ) , &g_Config.ESP->MaxDistance , 0 , 1000 , xorstr( "%dm" ) , 0 );
-
-							static int KeyMode = 1;
-							ImGui::Keybind( xorstr( "Visuals KeyBind" ) , &g_Config.ESP->KeyBind , &KeyMode );*/
+						ImGui::Combo( xorstr( "Health Bar" ) , &g_Config.ESP->HealthBarState , barPositions , IM_ARRAYSIZE( barPositions ) );
+						ImGui::Combo( xorstr( "Armor Bar" ) , &g_Config.ESP->ArmorBarState , barPositions , IM_ARRAYSIZE( barPositions ) );
+						ImGui::Combo( xorstr( "Name Position" ) , &g_Config.ESP->UserNamesState , namePositions , IM_ARRAYSIZE( namePositions ) );
 						ImGui::SliderInt( xorstr( "ESP Distance Limit" ) , &g_Config.ESP->MaxDistance , 0 , 1000 , xorstr( "%dm" ) , 0 );
 					}
 					Custom::EndCustomChild( );
