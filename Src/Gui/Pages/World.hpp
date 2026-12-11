@@ -224,7 +224,7 @@ namespace World {
 
 							if ( Custom::Button( xorstr( "Request Control (beta)" ) , ImVec2( -1 , 30 ) , 0 ) ) {
 
-								Veh->Fix( );
+
 
 
 								//std::thread([]() { NotifyManager::Send(xorstr("Vehicle Has Been Repaired!"), 4000); }).detach();
@@ -244,7 +244,7 @@ namespace World {
 
 		}
 		ImGui::EndGroup( );
-		ImGui::PopStyleVar( );
+		ImGui::PopStyleVar( 2 );
 
 	}
 }

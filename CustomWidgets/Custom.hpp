@@ -1357,7 +1357,7 @@ namespace Custom {
 			PopFont( );
 
 			SetCursorPosY( GetCursorPosY( ) + 35 );
-			bool ret = BeginChild( str_id , size - ImVec2( 0 , 35 ) , false , ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse );
+			bool ret = BeginChild( str_id , size - ImVec2( 0 , 35 ) , false , ImGuiWindowFlags_NoScrollbar );
 			SetCursorPos( ImVec2( 10 , 10 ) );
 			BeginGroup( );
 

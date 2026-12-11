@@ -203,6 +203,32 @@ namespace Core {
 				return Ped->GetPos( );
 			}
 
+			inline bool GetPedSkeleton( CPed* Ped, cSkeleton_t& Skeleton )
+			{
+				uintptr_t FragInstNMGta = Mem.Read<uintptr_t>( ( uintptr_t ) Ped + g_Offsets.m_FragInst );
+				uintptr_t v9 = Mem.Read<uintptr_t>( FragInstNMGta + 0x68 );
+				if ( !v9 ) return false;
+
+				Skeleton.m_pSkeleton = Mem.Read<uintptr_t>( v9 + 0x178 );
+				Skeleton.crSkeletonData.Ptr = Mem.Read<uintptr_t>( Skeleton.m_pSkeleton );
+				Skeleton.crSkeletonData.m_Used = Mem.Read<unsigned int>( Skeleton.crSkeletonData.Ptr + 0x1A );
+				Skeleton.crSkeletonData.m_NumBones = Mem.Read<unsigned int>( Skeleton.crSkeletonData.Ptr + 0x5E );
+				Skeleton.crSkeletonData.m_BoneIdTable_Slots = Mem.Read<unsigned short>( Skeleton.crSkeletonData.Ptr + 0x18 );
+				if ( !Skeleton.crSkeletonData.m_BoneIdTable_Slots ) return false;
+				Skeleton.crSkeletonData.m_BoneIdTable = Mem.Read<uintptr_t>( Skeleton.crSkeletonData.Ptr + 0x10 );
+				Skeleton.Arg1 = Mem.Read<D3DXMATRIX>( Mem.Read<uintptr_t>( Skeleton.m_pSkeleton + 0x8 ) );
+				Skeleton.Arg2 = Mem.Read<uintptr_t>( Skeleton.m_pSkeleton + 0x18 );
+				return true;
+			}
+
+			inline D3DXVECTOR3 GetHeadPos( CPed* Ped )
+			{
+				cSkeleton_t Skeleton;
+				if ( GetPedSkeleton( Ped, Skeleton ) )
+					return GetBonePosComplex( Ped, 0x796e /* SKEL_Head */, Skeleton );
+				return Ped->GetPos( );
+			}
+
 			inline std::string GetPedName( /*int id*/ CPed * Ped )
 			{
 				/*for (int i = 0; i < SDK::Game::EntityList.size(); i++)

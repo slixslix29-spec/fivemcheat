@@ -70,15 +70,15 @@ void Gui::Rendering( ) {
 
 					ImGui::Spacing( );
 
-					/*if (ImGui::CircleTab("Exploits", ICON_FA_USER_SECRET, g_MenuInfo.iTabCount == g_MenuInfo.Exploits, &pressed)) g_MenuInfo.iTabCount = g_MenuInfo.Exploits;
+					if ( ImGui::CircleTab( "Exploits" , ICON_FA_USER_SECRET , g_MenuInfo.iTabCount == g_MenuInfo.Exploits , &pressed ) ) g_MenuInfo.iTabCount = g_MenuInfo.Exploits;
 
-					ImGui::Spacing();*/
+					ImGui::Spacing();
 
-					if ( ImGui::CircleTab( "World" , ICON_FA_E , g_MenuInfo.iTabCount == g_MenuInfo.World , &pressed ) ) g_MenuInfo.iTabCount = g_MenuInfo.World;
+					if ( ImGui::CircleTab( "World" , ICON_FA_EARTH_EUROPE , g_MenuInfo.iTabCount == g_MenuInfo.World , &pressed ) ) g_MenuInfo.iTabCount = g_MenuInfo.World;
 
 					ImGui::Spacing( );
 
-					if ( ImGui::CircleTab( "Settings1" , ICON_FA_GEAR , g_MenuInfo.iTabCount == g_MenuInfo.Settings , &pressed ) ) g_MenuInfo.iTabCount = g_MenuInfo.Settings;
+					if ( ImGui::CircleTab( "Settings" , ICON_FA_GEAR , g_MenuInfo.iTabCount == g_MenuInfo.Settings , &pressed ) ) g_MenuInfo.iTabCount = g_MenuInfo.Settings;
 				}
 			}
 			ImGui::PopFont( );

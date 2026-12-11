@@ -66,7 +66,7 @@ namespace Combat {
 						}
 						Custom::CheckBox( xorstr( "Activate MagicBullets" ) , &g_Config.MagicBullet->Enabled );
 						if ( g_Config.MagicBullet->Enabled ) {
-							ImGui::SliderInt( xorstr( "Miss Chance" ) , &g_Config.MagicBullet->MissChance , 0 , 400 , xorstr( "%d" ) , 0 );
+							ImGui::SliderInt( xorstr( "Miss Chance" ) , &g_Config.MagicBullet->MissChance , 0 , 100 , xorstr( "%d%%" ) , 0 );
 							static int KeyMode = 1;
 							Custom::KeyBind( "Key" , &g_Config.MagicBullet->KeyBind , &KeyMode );
 						}
@@ -95,6 +95,7 @@ namespace Combat {
 					Custom::EndCustomChild( );
 				}
 				ImGui::EndGroup( );
+				break;
 			default:
 				break;
 			}

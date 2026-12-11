@@ -121,6 +121,7 @@ namespace Core {
 			inline static ImColor UserNamesCol{ 230, 230, 230, 255 };
 			inline static ImColor WeaponNameCol{ 230, 230, 230, 255 };
 			inline static ImColor SkeletonCol{ 255, 255, 255, 200 };
+			inline static ImColor SkeletonNotVisibleCol{ 100, 100, 100, 200 };
 			inline static ImColor BoxCol{ 255, 255, 255, 200 };
 			inline static ImColor FilledBoxCol{ 0, 0, 0, 40 };
 			inline static ImColor SnapLinesCol{ 255, 255, 255, 200 };

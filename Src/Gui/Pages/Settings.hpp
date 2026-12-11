@@ -240,12 +240,12 @@ namespace Settings {
 							g_Config.ESP->SkeletonCol.Value.w = skeleton_col [ 3 ];
 						}
 
-						static float skeletonnotvisible_col [ 4 ] = { g_Config.ESP->SkeletonCol.Value.x, g_Config.ESP->SkeletonCol.Value.y, g_Config.ESP->SkeletonCol.Value.z,g_Config.ESP->SkeletonCol.Value.w };
+						static float skeletonnotvisible_col [ 4 ] = { g_Config.ESP->SkeletonNotVisibleCol.Value.x, g_Config.ESP->SkeletonNotVisibleCol.Value.y, g_Config.ESP->SkeletonNotVisibleCol.Value.z,g_Config.ESP->SkeletonNotVisibleCol.Value.w };
 						if ( ImGui::ColorEdit4( xorstr( "Skeleton Not Visible" ) , skeletonnotvisible_col , ImGuiColorEditFlags_AlphaBar ) ) {
-							g_Config.ESP->SkeletonCol.Value.x = skeletonnotvisible_col [ 0 ];
-							g_Config.ESP->SkeletonCol.Value.y = skeletonnotvisible_col [ 1 ];
-							g_Config.ESP->SkeletonCol.Value.z = skeletonnotvisible_col [ 2 ];
-							g_Config.ESP->SkeletonCol.Value.w = skeletonnotvisible_col [ 3 ];
+							g_Config.ESP->SkeletonNotVisibleCol.Value.x = skeletonnotvisible_col [ 0 ];
+							g_Config.ESP->SkeletonNotVisibleCol.Value.y = skeletonnotvisible_col [ 1 ];
+							g_Config.ESP->SkeletonNotVisibleCol.Value.z = skeletonnotvisible_col [ 2 ];
+							g_Config.ESP->SkeletonNotVisibleCol.Value.w = skeletonnotvisible_col [ 3 ];
 						}
 
 						static float friend_col [ 4 ] = { g_Config.ESP->FriendCol.Value.x, g_Config.ESP->FriendCol.Value.y, g_Config.ESP->FriendCol.Value.z,g_Config.ESP->FriendCol.Value.w };
@@ -302,6 +302,6 @@ namespace Settings {
 		}
 		ImGui::EndGroup( );
 
-		ImGui::PopStyleVar( );
+		ImGui::PopStyleVar( 2 );
 	}
 }

@@ -22,8 +22,8 @@ void Core::Features::cTriggerbot::Start( )
 				if (!Ped) 
 					continue;
 
-				D3DXVECTOR3 HeadPos = Ped->GetBonePosDefault(0 /*Head*/);
-				D3DXVECTOR2 ScreenHeadPos = Core::SDK::Game::WorldToScreen(HeadPos);
+				D3DXVECTOR3 HeadPos = Core::SDK::Game::GetHeadPos( Ped );
+				D3DXVECTOR2 ScreenHeadPos = Core::SDK::Game::WorldToScreen( HeadPos );
 
 				if (Core::SDK::Game::IsOnScreen(ScreenHeadPos))
 				{

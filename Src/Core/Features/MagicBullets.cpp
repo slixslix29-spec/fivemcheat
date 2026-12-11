@@ -37,22 +37,21 @@ void Core::Features::cMagicBullets::Start()
 			CPed* Ped = Core::SDK::Game::GetClosestPed(g_Config.MagicBullet->MaxDistance, g_Config.MagicBullet->IgnoreNPCs, false);
 			if (!Ped) { continue; }
 
-			D3DXVECTOR3 HeadPos = Ped->GetBonePosDefault(0);
+			D3DXVECTOR3 HeadPos = Core::SDK::Game::GetHeadPos( Ped );
 			D3DXVECTOR2 HeadToScreen = Core::SDK::Game::WorldToScreen(HeadPos);
 
 			if (Core::SDK::Game::IsOnScreen(HeadToScreen))
 			{
-				int Fov = std::hypot(HeadToScreen.x - g_Variables.g_vGameWindowCenter.x, HeadToScreen.y - g_Variables.g_vGameWindowCenter.y);
-				/*if ( Fov < g_Config.SilentAim->FOV )*/ {
+				{
 
 					if (!Initialized) {
 						Initialize();
 						Initialized = true;
 					}
 
-					bool Miss = g_Config.MagicBullet->MissChance >= Utils::GenRandomInt(0, 100);
+					bool Miss = g_Config.MagicBullet->MissChance > Utils::GenRandomInt(0, 100);
 
-					auto BulletStartPos = g_Config.MagicBullet->Enabled ? HeadPos + D3DXVECTOR3(0, 0, 0.3) : HeadPos;
+					auto BulletStartPos = HeadPos + D3DXVECTOR3( 0, 0, 0.3f );
 
 					auto FinalPos = Miss ? BulletStartPos + D3DXVECTOR3(0.0, 0.3, 0) : BulletStartPos;
 
