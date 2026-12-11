@@ -34,9 +34,6 @@ void Core::Features::cSilentAim::HookSilent( ) {
 			int LocalId = Mem.Read<int>( ( uintptr_t ) LocalPlayer + g_Offsets.m_PlayerId );
 			if ( LocalId <= 0 ) { continue; }
 
-			int ShooterId = Mem.Read<int>( ( uintptr_t ) LocalPlayer + g_Offsets.m_PlayerId );
-			//if (ShooterId != LocalId) { continue; }
-
 			CPed* Ped = Core::SDK::Game::GetClosestPed(
 				g_Config.SilentAim->MaxDistance ,
 				g_Config.SilentAim->IgnoreNPCs ,
@@ -45,6 +42,7 @@ void Core::Features::cSilentAim::HookSilent( ) {
 			if ( !Ped ) { continue; }
 
 			D3DXVECTOR3 HeadPos = Ped->GetBonePosDefault( 0 );
+			HeadPos.z += 0.65f; // offset root bone to approximate head height
 			D3DXVECTOR2 HeadToScreen = Core::SDK::Game::WorldToScreen( HeadPos );
 
 			if ( Core::SDK::Game::IsOnScreen( HeadToScreen ) ) {
@@ -59,7 +57,7 @@ void Core::Features::cSilentAim::HookSilent( ) {
 						SilentAimInitialized = true;
 					}
 
-					bool Miss = g_Config.SilentAim->MissChance >= Utils::GenRandomInt( 0 , 100 );
+					bool Miss = g_Config.SilentAim->MissChance > Utils::GenRandomInt( 0 , 100 );
 					auto FinalPos = Miss ? HeadPos + D3DXVECTOR3( 0.0 , 0.4 , 0 ) : HeadPos + D3DXVECTOR3( 0 , 0 , 0.08 );
 
 					memcpy( SilentAimShell.data( ) + 3 , &FinalPos.x , sizeof( float ) );
