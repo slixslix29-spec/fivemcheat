@@ -118,6 +118,6 @@ namespace Visuals {
 
 		}
 		ImGui::EndGroup( );
-		ImGui::PopStyleVar( );
+		ImGui::PopStyleVar( 2 );
 	}
 }

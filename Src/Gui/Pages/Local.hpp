@@ -133,7 +133,7 @@ namespace Local {
 
 						if ( Custom::CheckBox( xorstr( "SeatBelt" ) , &g_Config.Player->SeatBelt ) ) {
 							if ( !InVehicle ) {
-								g_Config.Player->VehicleGodMode = false;
+								g_Config.Player->SeatBelt = false;
 								std::thread VehicleAlert( [ ] ( ) {  NotifyManager::Send( xorstr( "You must be in a car to use this function" ) , 4000 );  } );
 								VehicleAlert.detach( );
 							}
@@ -342,7 +342,7 @@ namespace Local {
 					bool InVehicle = Core::SDK::Pointers::pLocalPlayer->InVehicle( );
 
 					if ( !InVehicle )
-						iSubTabCount = 1;
+						iSubTabCount = 0;
 
 					ImGui::SetCursorPos( ImVec2( 184 , 60 ) );
 
@@ -354,7 +354,7 @@ namespace Local {
 							ImGui::SameLine( );
 							ImGui::TextColored( g_Col.Base , ICON_FA_REPLY );
 							if ( ImGui::IsItemClicked( ) ) {
-								iSubTabCount = 1;
+								iSubTabCount = 0;
 							}
 						}
 						ImGui::PopFont( );
@@ -401,7 +401,7 @@ namespace Local {
 							ImGui::SameLine( );
 							ImGui::TextColored( g_Col.Base , ICON_FA_REPLY );
 							if ( ImGui::IsItemClicked( ) ) {
-								iSubTabCount = 3;
+								iSubTabCount = 0;
 							}
 						}
 						ImGui::PopFont( );
@@ -568,6 +568,7 @@ namespace Local {
 					ImGui::EndContent( );
 				}
 				ImGui::EndGroup( );
+				break;
 			default:
 				break;
 			}

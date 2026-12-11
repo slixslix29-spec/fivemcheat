@@ -95,6 +95,7 @@ namespace Combat {
 					Custom::EndCustomChild( );
 				}
 				ImGui::EndGroup( );
+				break;
 			default:
 				break;
 			}
