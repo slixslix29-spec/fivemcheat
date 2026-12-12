@@ -14,7 +14,6 @@ void Core::Features::cAimbot::SetViewAngles(CPed* Ped, D3DXVECTOR3 BonePos)
     D3DXVec3Normalize(&CurrentViewAngles, &CurrentViewAngles);
 
     uintptr_t CamFollowVehicle = Mem.Read<uintptr_t>(CamFollowPedCamera + 0x10);
-    if (!CamFollowVehicle) return;
 
     if (Core::SDK::Pointers::pLocalPlayer->InVehicle())
     {
@@ -99,6 +98,6 @@ void Core::Features::cAimbot::Start()
             }
         }
 
-        std::this_thread::sleep_for(std::chrono::nanoseconds(3));
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
 }

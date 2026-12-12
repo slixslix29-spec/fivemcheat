@@ -23,6 +23,7 @@ void Core::Features::cEsp::Draw( )
 		float Health = Entity.Health;
 		int PedType = Entity.PedType;
 		bool IsFriend = Entity.IsFriend;
+		bool IsVisible = Entity.IsVisible;
 		bool IsLocalPlayer = Ped == Core::SDK::Pointers::pLocalPlayer;
 
 		if ( !Cfg->ShowLocalPlayer && IsLocalPlayer )
@@ -34,10 +35,12 @@ void Core::Features::cEsp::Draw( )
 		if ( Cfg->IgnoreNPCs && PedType != 2 && !IsLocalPlayer )
 			continue;
 
-		ImColor drawSkeletonColor = IsFriend ? ImColor( Cfg->FriendCol ) : ImColor( Cfg->SkeletonCol );
+		ImColor drawSkeletonColor = IsFriend ? ImColor( Cfg->FriendCol )
+			: IsVisible ? ImColor( 0 , 220 , 0 , 220 )
+			: ImColor( 220 , 0 , 0 , 220 );
 		bool isDead = ( PedType == 2 ) ? ( Health > 400.f || Health <= 101.f ) : ( Health > 200.f || Health <= 1.f );
 		if ( isDead )
-			drawSkeletonColor = ImColor( 255 , 0 , 0 , 200 );
+			drawSkeletonColor = ImColor( 100 , 0 , 0 , 180 );
 
 		D3DXVECTOR3 HeadPos = Core::SDK::Game::GetHeadPos( Ped );
 		D3DXVECTOR2 EntityTop = Core::SDK::Game::WorldToScreen( HeadPos + D3DXVECTOR3( 0, 0, 0.1f ) ); //Head

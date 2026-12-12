@@ -55,6 +55,7 @@ namespace Core {
 				int PedType;
 
 				bool IsFriend;
+				bool IsVisible;
 
 				D3DXVECTOR3 Pos;
 
@@ -267,7 +268,7 @@ namespace Core {
 					if ( Ped == Core::SDK::Pointers::pLocalPlayer )
 						continue;
 
-					if ( std::abs( Entity.Health ) <= 101.f )
+					if ( Entity.Health < 101.f )
 						continue;
 
 					if ( IgnoreNpc && Entity.PedType != 2 )
@@ -279,7 +280,13 @@ namespace Core {
 					if ( Entity.Distance > MaxDistance )
 						continue;
 
+					if ( VisibleCheck && !Entity.IsVisible )
+						continue;
+
 					D3DXVECTOR2 PedPos = Core::SDK::Game::WorldToScreen( Entity.Pos );
+
+					if ( !IsOnScreen( PedPos ) )
+						continue;
 
 					float x = PedPos.x - g_Variables.g_vGameWindowCenter.x;
 					float y = PedPos.y - g_Variables.g_vGameWindowCenter.y;

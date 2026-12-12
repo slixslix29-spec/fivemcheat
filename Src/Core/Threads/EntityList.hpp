@@ -82,6 +82,7 @@ namespace Core
                                 }
 
                                 Entity.IsPlayer = (CurrentPed->GetPlayerInfo() != nullptr);
+                                Entity.IsVisible = (Core::SDK::Game::WorldToScreen(Entity.Pos) != D3DXVECTOR2(0, 0));
 
                                 CachedEntities[CurrentPed] = Entity;
                             }
@@ -101,6 +102,7 @@ namespace Core
                                 }
                                 Entity.PedType = CurrentPed->GetPedType();
                                 Entity.IsPlayer = (CurrentPed->GetPlayerInfo() != nullptr);
+                                Entity.IsVisible = (Core::SDK::Game::WorldToScreen(Entity.Pos) != D3DXVECTOR2(0, 0));
 
                                 CachedEntities[CurrentPed] = Entity;
                             }

@@ -4,7 +4,7 @@ void Core::Features::cTriggerbot::Shoot( int delay )
 {
 	std::this_thread::sleep_for( std::chrono::milliseconds( delay ) );
 	mouse_event( MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0 );
-	std::this_thread::sleep_for( std::chrono::nanoseconds( 500 ) );
+	std::this_thread::sleep_for( std::chrono::milliseconds( 10 ) );
 	mouse_event( MOUSEEVENTF_LEFTUP, 0, 0, 0, 0 );
 }
 
