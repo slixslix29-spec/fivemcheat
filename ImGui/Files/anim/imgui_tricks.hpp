@@ -14,8 +14,8 @@
 #include <algorithm>
 
 #define IMGUI_DEFINE_MATH_OPERATORS
-#include <Includes/ImGui/Files/imgui.h>
-#include <Includes/ImGui/Files/imgui_internal.h>
+#include <ImGui/Files/imgui.h>
+#include <ImGui/Files/imgui_internal.h>
 
 #ifndef IMGUI_TRICK_ONCE
 #define IMGUI_TRICK_ONCE

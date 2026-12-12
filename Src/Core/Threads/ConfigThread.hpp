@@ -1,4 +1,4 @@
-#include <Includes/Includes.hpp>
+#include <Includes.hpp>
 #include <Includes/Utils.hpp>
 #include <Core/Config.hpp>
 #include <iostream>
@@ -73,7 +73,7 @@ namespace ConfigManager {
 		json root = ReadFileDecrypted( );
 		std::cout << "Configs salvas em " << configPath << ":\n";
 		if ( !root.is_object( ) || root.empty( ) ) {
-			std::cout << "  (nenhuma configuração encontrada)\n";
+			std::cout << "  (nenhuma configuraï¿½ï¿½o encontrada)\n";
 			return;
 		}
 		for ( auto& it : root.items( ) ) {
@@ -433,7 +433,7 @@ namespace ConfigManager {
 	void DeleteConfigs( const std::string& name ) {
 		json j = ReadFileDecrypted( );
 		if ( !j.contains( name ) ) {
-			std::cout << "[ConfigManager] Config '" << name << "' não encontrada para deletar.\n";
+			std::cout << "[ConfigManager] Config '" << name << "' nï¿½o encontrada para deletar.\n";
 			return;
 		}
 

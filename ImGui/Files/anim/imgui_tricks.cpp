@@ -1,5 +1,5 @@
 #include "imgui_tricks.hpp"
-#include <Includes/ImGui/Files/menu_settings.hpp>
+#include <ImGui/Files/menu_settings.hpp>
 #include <globals.hpp>
 
 namespace imtricks {

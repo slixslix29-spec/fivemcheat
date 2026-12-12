@@ -1,9 +1,9 @@
 #pragma once
 #include "Overlay.hpp"
-#include <Includes/ImGui/Files/imgui_freetype.h>
+#include <ImGui/Files/imgui_freetype.h>
 #include <Includes/CustomWidgets/Notify.hpp>
-#include <Includes/ImGui/Images.hpp>
-#include <Includes/ImGui/Fonts.hpp>
+#include <ImGui/Images.hpp>
+#include <ImGui/Fonts.hpp>
 #include <Core/Core.hpp>
 #include <Gui/Gui.hpp>
 #include <dwmapi.h>

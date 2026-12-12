@@ -1,5 +1,5 @@
 #pragma once
-#include <Includes/Includes.hpp>
+#include <Includes.hpp>
 
 namespace Custom
 {
@@ -374,7 +374,7 @@ namespace Custom
 			for ( int i = 0; i < 4; i++ )
 			{
 				if ( WidgetType == 0 && ( i == 1 || i == 3 ) )
-					continue; // Ignore as posições 1 (Direita) e 3 (Esquerda) para widgets do tipo 0 (texto)
+					continue; // Ignore as posiï¿½ï¿½es 1 (Direita) e 3 (Esquerda) para widgets do tipo 0 (texto)
 
 				ImVec2 Pos = Positions[ i ].Pos;
 				float dist = std::sqrt( ( CurrentPos.x - Pos.x ) * ( CurrentPos.x - Pos.x ) + ( CurrentPos.y - Pos.y ) * ( CurrentPos.y - Pos.y ) );

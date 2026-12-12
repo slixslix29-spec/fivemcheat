@@ -4,8 +4,8 @@
 
 #include <functional>
 
-#include <Includes/ImGui/Files/imgui.h>
-#include <Includes/ImGui/Files/imgui_internal.h>
+#include <ImGui/Files/imgui.h>
+#include <ImGui/Files/imgui_internal.h>
 
 namespace ImAnimation
 {
