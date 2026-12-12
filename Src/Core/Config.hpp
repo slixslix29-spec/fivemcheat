@@ -17,6 +17,7 @@ namespace Core {
 		struct General {
 		public:
 			inline static bool StreamProof = true;
+			inline static bool NvidiaBypass = false;
 			inline static bool WaterMark;
 			inline static bool WaterMarkCol;
 			inline static bool ArrayList;

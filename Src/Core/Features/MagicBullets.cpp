@@ -49,11 +49,11 @@ void Core::Features::cMagicBullets::Start()
 						Initialized = true;
 					}
 
-					bool Miss = g_Config.MagicBullet->MissChance > Utils::GenRandomInt(0, 100);
-
-					auto BulletStartPos = HeadPos + D3DXVECTOR3( 0, 0, 0.3f );
-
-					auto FinalPos = Miss ? BulletStartPos + D3DXVECTOR3(0.0, 0.3, 0) : BulletStartPos;
+					bool Miss = g_Config.MagicBullet->MissChance > Utils::GenRandomInt( 0, 100 );
+					float missAngle = ( float ) Utils::GenRandomInt( 0, 628 ) / 100.f;
+					float missDist  = ( float ) Utils::GenRandomInt( 20, 50 ) / 100.f;
+					D3DXVECTOR3 missOffset( std::cos( missAngle ) * missDist, std::sin( missAngle ) * missDist, 0.f );
+					auto FinalPos = Miss ? HeadPos + missOffset : HeadPos + D3DXVECTOR3( 0.f, 0.f, 0.08f );
 
 
 					Mem.Write(CWeapon + 0x20, FinalPos);

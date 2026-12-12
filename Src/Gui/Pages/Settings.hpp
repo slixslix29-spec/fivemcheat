@@ -1,5 +1,7 @@
 #pragma once
 #include <Includes/Includes.hpp>
+#include <dwmapi.h>
+#pragma comment(lib, "dwmapi.lib")
 #include <Core/Threads/ConfigThread.hpp>
 
 #include <shlwapi.h>
@@ -66,6 +68,20 @@ namespace Settings {
 								SetWindowDisplayAffinity( g_Variables.g_hCheatWindow , WDA_NONE );
 							}
 						}
+					if ( Custom::CheckBox( xorstr( "Nvidia Bypass" ) , &g_Config.General->NvidiaBypass ) ) {
+						if ( g_Config.General->NvidiaBypass ) {
+							SetWindowDisplayAffinity( g_Variables.g_hCheatWindow , WDA_EXCLUDEFROMCAPTURE );
+							DWORD nv_attr = TRUE;
+							DwmSetWindowAttribute( g_Variables.g_hCheatWindow , DWMWA_CLOAK , &nv_attr , sizeof( nv_attr ) );
+							DwmSetWindowAttribute( g_Variables.g_hCheatWindow , DWMWA_EXCLUDED_FROM_PEEK , &nv_attr , sizeof( nv_attr ) );
+						}
+						else {
+							SetWindowDisplayAffinity( g_Variables.g_hCheatWindow , WDA_NONE );
+							DWORD nv_attr = FALSE;
+							DwmSetWindowAttribute( g_Variables.g_hCheatWindow , DWMWA_CLOAK , &nv_attr , sizeof( nv_attr ) );
+							DwmSetWindowAttribute( g_Variables.g_hCheatWindow , DWMWA_EXCLUDED_FROM_PEEK , &nv_attr , sizeof( nv_attr ) );
+						}
+					}
 						if ( Custom::Button( xorstr( "Unload" ) , ImVec2( -1 , 30 ) , 0 ) ) {
 							cleaner::TerminateProcessByCurrentPID( );
 						}
