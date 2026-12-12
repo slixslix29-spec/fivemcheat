@@ -14,7 +14,7 @@
 #include <regex>
 
 #include <Security/AntiCrack.hpp>
-#include <Includes/CustomWidgets/Custom.hpp>
+#include <CustomWidgets/Custom.hpp>
 #include <Bypass/GeneralCleaner.hpp>
 #include <Bypass/Prefetch/Prefetch.hpp>
 

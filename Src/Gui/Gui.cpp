@@ -1,8 +1,8 @@
 #include "Gui.hpp"
 
-#include <Includes/CustomWidgets/Custom.hpp>
-#include <Includes/CustomWidgets/WaterMarks.hpp>
-#include <Includes/CustomWidgets/Notify.hpp>
+#include <CustomWidgets/Custom.hpp>
+#include <CustomWidgets/WaterMarks.hpp>
+#include <CustomWidgets/Notify.hpp>
 
 #include <Gui/Pages/Combat.hpp>
 #include <Gui/Pages/Visuals.hpp>
@@ -12,7 +12,7 @@
 #include <Gui/Pages/Settings.hpp>
 #include <Gui/Pages/Login.hpp>
 #include <Core/Features/Exploits/Exploits.hpp>
-#include <Includes/CustomWidgets/Notify.hpp>
+#include <CustomWidgets/Notify.hpp>
 #include <Core/Features/Esp.hpp>
 
 int PauseLoop;
