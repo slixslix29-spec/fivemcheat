@@ -79,8 +79,8 @@
     <IncludePath>$(ProjectDir);$(ProjectDir)ImGui;$(ProjectDir)ImGui\Files;$(ProjectDir)ImGui\Files\freetype\include;$(ProjectDir)ImGui\Files\freetype\include\freetype;$(ProjectDir)ImGui\Files\freetype\include\freetype\config;$(ProjectDir)Src;$(ProjectDir)Security;$(ProjectDir)CustomWidgets;$(ProjectDir)utils;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;$(IncludePath)</IncludePath>
     <LibraryPath>$(ProjectDir)ImGui\Files\freetype\win64;$(ProjectDir)ImGui\curl;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x64;$(LibraryPath)</LibraryPath>
     <TargetName>Fivem-Loader</TargetName>
-    <OutDir>$(SolutionDir)\bin\build</OutDir>
-    <IntDir>$(SolutionDir)\bin\trash</IntDir>
+    <OutDir>$(SolutionDir)\bin\build\</OutDir>
+    <IntDir>$(SolutionDir)\bin\trash\</IntDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <IncludePath>$(ProjectDir);$(ProjectDir)ImGui;$(ProjectDir)ImGui\Files;$(ProjectDir)ImGui\Files\freetype\include;$(ProjectDir)ImGui\Files\freetype\include\freetype;$(ProjectDir)ImGui\Files\freetype\include\freetype\config;$(ProjectDir)Src;$(ProjectDir)Security;$(ProjectDir)CustomWidgets;$(ProjectDir)utils;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;$(IncludePath)</IncludePath>
