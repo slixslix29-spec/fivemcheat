@@ -1,6 +1,6 @@
 #pragma once
 #include <Includes/includes.hpp>
-#include <Includes/Utils.hpp>
+#include <Utils.hpp>
 #include <map>
 
 
@@ -735,7 +735,7 @@ namespace Custom {
 	inline void InvisibleShadow( const float alpha , const ImVec2 pos_min , const ImVec2 pos_max , ImU32 color , float shadow_tickness ) {
 		ImGui::PushStyleVar( ImGuiStyleVar_Alpha , alpha );
 		ImGui::PushClipRect( pos_min , pos_max , true );
-		ImGui::GetWindowDrawList( )->AddShadowCircle( ImVec2( ImGui::GetMousePos( ) ) , 1.f , ImGui::GetColorU32( color ) , shadow_tickness , ImVec2( 0 , 0 ) , 1000.f );
+		/* AddShadowCircle disabled - requires custom imgui build */
 		ImGui::PopClipRect( );
 		ImGui::PopStyleVar( );
 	}

@@ -29,12 +29,13 @@
 #include <mutex>
 #include <chrono>
 
+#pragma warning(push)
+#pragma warning(disable: 4005)
 #include <d3dx11.h>
 #include <d3d11.h>
 #include <D3DX11tex.h>
-
-
 #include <D3dx9math.h>
+#pragma warning(pop)
 
 #pragma comment( lib, "ws2_32.lib" )
 #pragma comment( lib, "Normaliz.lib" )

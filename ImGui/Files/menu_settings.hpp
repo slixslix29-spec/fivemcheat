@@ -1,7 +1,5 @@
 #pragma once
 #include "imgui.h"
-#include <d3d9.h>
-#include <d3d11.h>
 
 namespace menu_settings {
 	inline int tab_count = 0;
