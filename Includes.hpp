@@ -5,14 +5,14 @@
 
 #define M_PI 3.14159265358979323846
 
-#include <Includes/ImGui/Files/imgui.h>
-#include <Includes/ImGui/Files/imgui_internal.h>
-#include <Includes/ImGui/Files/imgui_impl_win32.h>
-#include <Includes/ImGui/Files/imgui_impl_dx11.h>
+#include <ImGui/Files/imgui.h>
+#include <ImGui/Files/imgui_internal.h>
+#include <ImGui/Files/imgui_impl_win32.h>
+#include <ImGui/Files/imgui_impl_dx11.h>
 
-#include <Includes/ImGui/FontAwesome/FontAwesome.hpp>
-#include <Includes/ImGui/FontAwesome/FontAwesomeBrands.hpp>
-#include <Includes/ImGui/FontAwesome/RawAwesome6.hpp>
+#include <ImGui/FontAwesome/FontAwesome.hpp>
+#include <ImGui/FontAwesome/FontAwesomeBrands.hpp>
+#include <ImGui/FontAwesome/RawAwesome6.hpp>
 
 #include <Security/xorstr.hpp>
 #include <json.hpp>

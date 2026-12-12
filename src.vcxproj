@@ -72,18 +72,18 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(ProjectDir)Includes;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;$(IncludePath)</IncludePath>
+    <IncludePath>$(ProjectDir);$(ProjectDir)ImGui;$(ProjectDir)ImGui\Files;$(ProjectDir)ImGui\Files\freetype\include;$(ProjectDir)ImGui\Files\freetype\include\freetype;$(ProjectDir)ImGui\Files\freetype\include\freetype\config;$(ProjectDir)Src;$(ProjectDir)Security;$(ProjectDir)CustomWidgets;$(ProjectDir)utils;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;$(IncludePath)</IncludePath>
     <LibraryPath>C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>$(ProjectDir);$(ProjectDir)Includes\ImGui\Files\FreeType\include;$(ProjectDir)Includes;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;.\Ext;.\Src;.\Ext\Includes\ImGui\Files\FreeType\include\freetype\config\;.\Ext\Includes\ImGui\Files\FreeType\include\freetype\;.\Ext\Includes\ImGui\Files\FreeType\include\freetype;.\Ext\Includes;.\Ext\Includes\ImGui;.\Ext\Includes\ImGui\Files;.\Ext\Includes\ImGui\Files\freetype;.\Ext\Includes\ImGui\Files\freetype\include;.\Ext\Includes\ImGui\Files\freetype\win64;.\Ext\Includes\ImGui\Files\freetype\include\freetype\config;$(IncludePath)</IncludePath>
-    <LibraryPath>$(ProjectDir)Includes\ImGui\Files\FreeType\win64;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x64;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(ProjectDir);$(ProjectDir)ImGui;$(ProjectDir)ImGui\Files;$(ProjectDir)ImGui\Files\freetype\include;$(ProjectDir)ImGui\Files\freetype\include\freetype;$(ProjectDir)ImGui\Files\freetype\include\freetype\config;$(ProjectDir)Src;$(ProjectDir)Security;$(ProjectDir)CustomWidgets;$(ProjectDir)utils;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)ImGui\Files\freetype\win64;$(ProjectDir)ImGui\curl;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x64;$(LibraryPath)</LibraryPath>
     <TargetName>Fivem-Loader</TargetName>
     <OutDir>$(SolutionDir)\bin\build</OutDir>
     <IntDir>$(SolutionDir)\bin\trash</IntDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <IncludePath>$(ProjectDir)Includes;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;$(IncludePath)</IncludePath>
+    <IncludePath>$(ProjectDir);$(ProjectDir)ImGui;$(ProjectDir)ImGui\Files;$(ProjectDir)ImGui\Files\freetype\include;$(ProjectDir)ImGui\Files\freetype\include\freetype;$(ProjectDir)ImGui\Files\freetype\include\freetype\config;$(ProjectDir)Src;$(ProjectDir)Security;$(ProjectDir)CustomWidgets;$(ProjectDir)utils;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;$(IncludePath)</IncludePath>
     <LibraryPath>C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x86;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -159,135 +159,134 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>d3dx9.lib;d3d9.lib;d3d11.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3dx9.lib;d3d9.lib;d3d11.lib;D3DX11.lib;dwmapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <UACExecutionLevel>RequireAdministrator</UACExecutionLevel>
       <EntryPointSymbol>
       </EntryPointSymbol>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Ext\Bypass\Cleaner\Cleaner.hpp" />
-    <ClInclude Include="Ext\Bypass\GeneralCleaner.hpp" />
-    <ClInclude Include="Ext\Bypass\Prefetch\Prefetch.hpp" />
-    <ClInclude Include="Ext\Bypass\Replace\Replace.hpp" />
-    <ClInclude Include="Ext\Includes\ImGui\curl\curl.h" />
-    <ClInclude Include="Ext\Includes\ImGui\curl\curlver.h" />
-    <ClInclude Include="Ext\Includes\ImGui\curl\easy.h" />
-    <ClInclude Include="Ext\Includes\ImGui\curl\mprintf.h" />
-    <ClInclude Include="Ext\Includes\ImGui\curl\multi.h" />
-    <ClInclude Include="Ext\Includes\ImGui\curl\options.h" />
-    <ClInclude Include="Ext\Includes\ImGui\curl\stdcheaders.h" />
-    <ClInclude Include="Ext\Includes\ImGui\curl\system.h" />
-    <ClInclude Include="Ext\Includes\ImGui\curl\typecheck-gcc.h" />
-    <ClInclude Include="Ext\Includes\ImGui\curl\urlapi.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\anim\imanim.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\anim\imgui_tricks.hpp" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\anim\imspinner.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\config\ftconfig.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\config\ftheader.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\config\ftmodule.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\config\ftoption.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\config\ftstdlib.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\config\integer-types.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\config\mac-support.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\config\public-macros.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\freetype.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftadvanc.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftbbox.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftbdf.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftbitmap.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftbzip2.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftcache.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftchapters.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftcid.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftcolor.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftdriver.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\fterrdef.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\fterrors.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftfntfmt.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftgasp.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftglyph.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftgxval.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftgzip.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftimage.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftincrem.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftlcdfil.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftlist.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftlogging.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftlzw.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftmac.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftmm.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftmodapi.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftmoderr.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftotval.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftoutln.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftparams.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftpfr.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftrender.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftsizes.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftsnames.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftstroke.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftsynth.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftsystem.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\fttrigon.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\fttypes.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ftwinfnt.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\autohint.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\cffotypes.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\cfftypes.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\compiler-macros.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftcalc.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftdebug.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftdrv.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftgloadr.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\fthash.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftmemory.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftmmtypes.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftobjs.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftpsprop.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftrfork.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftserv.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftstream.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\fttrace.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\ftvalid.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\psaux.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\pshints.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svbdf.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svcfftl.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svcid.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svfntfmt.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svgldict.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svgxval.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svkern.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svmetric.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svmm.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svotval.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svpfr.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svpostnm.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svprop.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svpscmap.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svpsinfo.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svsfnt.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svttcmap.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svtteng.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svttglyf.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\services\svwinfnt.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\sfnt.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\svginterface.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\t1types.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\tttypes.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\internal\wofftypes.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\otsvg.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\t1tables.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\ttnameid.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\tttables.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\freetype\include\freetype\tttags.h" />
-    <ClInclude Include="Ext\Includes\ImGui\FontAwesome\FontAwesome.hpp" />
-    <ClInclude Include="Ext\Includes\ImGui\FontAwesome\FontAwesomeBrands.hpp" />
-    <ClInclude Include="Ext\Includes\ImGui\FontAwesome\RawAwesome6.hpp" />
-    <ClInclude Include="Ext\Includes\ImGui\Fonts.hpp" />
-    <ClInclude Include="Ext\Includes\ImGui\json.hpp" />
-    <ClInclude Include="Ext\utils\request_util.hpp" />
+    <ClInclude Include="Bypass\GeneralCleaner.hpp" />
+    <ClInclude Include="Bypass\Prefetch\Prefetch.hpp" />
+    <ClInclude Include="Bypass\Replace\Replace.hpp" />
+    <ClInclude Include="ImGui\curl\curl.h" />
+    <ClInclude Include="ImGui\curl\curlver.h" />
+    <ClInclude Include="ImGui\curl\easy.h" />
+    <ClInclude Include="ImGui\curl\mprintf.h" />
+    <ClInclude Include="ImGui\curl\multi.h" />
+    <ClInclude Include="ImGui\curl\options.h" />
+    <ClInclude Include="ImGui\curl\stdcheaders.h" />
+    <ClInclude Include="ImGui\curl\system.h" />
+    <ClInclude Include="ImGui\curl\typecheck-gcc.h" />
+    <ClInclude Include="ImGui\curl\urlapi.h" />
+    <ClInclude Include="ImGui\Files\anim\imanim.h" />
+    <ClInclude Include="ImGui\Files\anim\imgui_tricks.hpp" />
+    <ClInclude Include="ImGui\Files\anim\imspinner.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\config\ftconfig.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\config\ftheader.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\config\ftmodule.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\config\ftoption.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\config\ftstdlib.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\config\integer-types.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\config\mac-support.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\config\public-macros.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\freetype.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftadvanc.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftbbox.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftbdf.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftbitmap.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftbzip2.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftcache.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftchapters.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftcid.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftcolor.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftdriver.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\fterrdef.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\fterrors.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftfntfmt.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftgasp.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftglyph.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftgxval.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftgzip.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftimage.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftincrem.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftlcdfil.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftlist.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftlogging.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftlzw.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftmac.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftmm.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftmodapi.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftmoderr.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftotval.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftoutln.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftparams.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftpfr.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftrender.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftsizes.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftsnames.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftstroke.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftsynth.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftsystem.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\fttrigon.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\fttypes.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ftwinfnt.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\autohint.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\cffotypes.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\cfftypes.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\compiler-macros.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftcalc.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftdebug.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftdrv.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftgloadr.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\fthash.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftmemory.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftmmtypes.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftobjs.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftpsprop.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftrfork.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftserv.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftstream.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\fttrace.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\ftvalid.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\psaux.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\pshints.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svbdf.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svcfftl.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svcid.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svfntfmt.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svgldict.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svgxval.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svkern.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svmetric.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svmm.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svotval.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svpfr.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svpostnm.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svprop.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svpscmap.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svpsinfo.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svsfnt.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svttcmap.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svtteng.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svttglyf.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\services\svwinfnt.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\sfnt.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\svginterface.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\t1types.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\tttypes.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\internal\wofftypes.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\otsvg.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\t1tables.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\ttnameid.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\tttables.h" />
+    <ClInclude Include="ImGui\Files\freetype\include\freetype\tttags.h" />
+    <ClInclude Include="ImGui\FontAwesome\FontAwesome.hpp" />
+    <ClInclude Include="ImGui\FontAwesome\FontAwesomeBrands.hpp" />
+    <ClInclude Include="ImGui\FontAwesome\RawAwesome6.hpp" />
+    <ClInclude Include="ImGui\Fonts.hpp" />
+    <ClInclude Include="ImGui\json.hpp" />
+    <ClInclude Include="utils\request_util.hpp" />
     <ClInclude Include="Src\Core\Config.hpp" />
     <ClInclude Include="Src\Core\Core.hpp" />
     <ClInclude Include="Src\Core\Features\Aimbot.hpp" />
@@ -320,8 +319,8 @@
     <ClInclude Include="curl\typecheck-gcc.h" />
     <ClInclude Include="curl\urlapi.h" />
     <ClInclude Include="curl\websockets.h" />
-    <ClInclude Include="Ext\Driver\Driver.hpp" />
-    <ClInclude Include="Gui\Custom\Custom.hpp" />
+    <ClInclude Include="Driver\Driver.hpp" />
+    <ClInclude Include="CustomWidgets\Custom.hpp" />
     <ClInclude Include="Src\Gui\Gui.hpp" />
     <ClInclude Include="Src\Gui\Overlay\Overlay.hpp" />
     <ClInclude Include="Src\Gui\Pages\Combat.hpp" />
@@ -331,36 +330,33 @@
     <ClInclude Include="Src\Gui\Pages\Settings.hpp" />
     <ClInclude Include="Src\Gui\Pages\Visuals.hpp" />
     <ClInclude Include="Src\Gui\Pages\World.hpp" />
-    <ClInclude Include="Ext\Includes\CustomWidgets\Custom.hpp" />
-    <ClInclude Include="Includes\CustomWidgets\EspPreview.hpp" />
-    <ClInclude Include="Ext\Includes\CustomWidgets\Notify.hpp" />
-    <ClInclude Include="Ext\Includes\CustomWidgets\Preview.hpp" />
-    <ClInclude Include="Ext\Includes\CustomWidgets\WaterMarks.hpp" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\imconfig.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\imgui.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\imgui_freetype.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\imgui_impl_dx11.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\imgui_impl_win32.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\imgui_internal.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\imstb_rectpack.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\imstb_textedit.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\imstb_truetype.h" />
-    <ClInclude Include="Ext\Includes\ImGui\Files\menu_settings.hpp" />
-    <ClInclude Include="Ext\Includes\ImGui\Images.hpp" />
-    <ClInclude Include="Ext\Includes\Includes.hpp" />
-    <ClInclude Include="Ext\Globals.hpp" />
-    <ClInclude Include="Ext\Includes\Utils.hpp" />
+    <ClInclude Include="CustomWidgets\EspPreview.hpp" />
+    <ClInclude Include="CustomWidgets\Notify.hpp" />
+    <ClInclude Include="CustomWidgets\Preview.hpp" />
+    <ClInclude Include="CustomWidgets\WaterMarks.hpp" />
+    <ClInclude Include="ImGui\Files\imconfig.h" />
+    <ClInclude Include="ImGui\Files\imgui.h" />
+    <ClInclude Include="ImGui\Files\imgui_freetype.h" />
+    <ClInclude Include="ImGui\Files\imgui_impl_dx11.h" />
+    <ClInclude Include="ImGui\Files\imgui_impl_win32.h" />
+    <ClInclude Include="ImGui\Files\imgui_internal.h" />
+    <ClInclude Include="ImGui\Files\imstb_rectpack.h" />
+    <ClInclude Include="ImGui\Files\imstb_textedit.h" />
+    <ClInclude Include="ImGui\Files\imstb_truetype.h" />
+    <ClInclude Include="ImGui\Files\menu_settings.hpp" />
+    <ClInclude Include="ImGui\Images.hpp" />
+    <ClInclude Include="Includes.hpp" />
+    <ClInclude Include="Globals.hpp" />
+    <ClInclude Include="Utils.hpp" />
     <ClInclude Include="Src\Core\Features\MagicBullets.hpp" />
-    <ClInclude Include="Others\Security\xorstr.hpp" />
-    <ClInclude Include="Ext\Security\AntiCrack.hpp" />
-    <ClInclude Include="Ext\Security\xorstr.hpp" />
-    <ClInclude Include="Utils\Memory\Memory.hpp" />
-    <ClInclude Include="Ext\utils\real_xorstr.hpp" />
-    <ClInclude Include="Ext\utils\Utils.hpp" />
+    <ClInclude Include="Security\xorstr.hpp" />
+    <ClInclude Include="Security\AntiCrack.hpp" />
+    <ClInclude Include="utils\real_xorstr.hpp" />
+    <ClInclude Include="utils\Utils.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Ext\Includes\ImGui\Files\anim\imanim.cpp" />
-    <ClCompile Include="Ext\Includes\ImGui\Files\anim\imgui_tricks.cpp" />
+    <ClCompile Include="ImGui\Files\anim\imanim.cpp" />
+    <ClCompile Include="ImGui\Files\anim\imgui_tricks.cpp" />
     <ClCompile Include="Src\Core\Features\Aimbot.cpp" />
     <ClCompile Include="Src\Core\Features\Esp.cpp" />
     <ClCompile Include="Src\Core\Features\Exploits\HandlingEditor.hpp" />
@@ -369,20 +365,20 @@
     <ClCompile Include="Src\Core\SDK\Memory.cpp" />
     <ClCompile Include="Src\Gui\Gui.cpp" />
     <ClCompile Include="Src\Gui\Overlay\Overlay.cpp" />
-    <ClCompile Include="Ext\Includes\ImGui\Files\imgui.cpp" />
-    <ClCompile Include="Ext\Includes\ImGui\Files\imgui_demo.cpp" />
-    <ClCompile Include="Ext\Includes\ImGui\Files\imgui_draw.cpp" />
-    <ClCompile Include="Ext\Includes\ImGui\Files\imgui_freetype.cpp" />
-    <ClCompile Include="Ext\Includes\ImGui\Files\imgui_impl_dx11.cpp" />
-    <ClCompile Include="Ext\Includes\ImGui\Files\imgui_impl_win32.cpp" />
-    <ClCompile Include="Ext\Includes\ImGui\Files\imgui_tables.cpp" />
-    <ClCompile Include="Ext\Includes\ImGui\Files\imgui_widgets.cpp" />
+    <ClCompile Include="ImGui\Files\imgui.cpp" />
+    <ClCompile Include="ImGui\Files\imgui_demo.cpp" />
+    <ClCompile Include="ImGui\Files\imgui_draw.cpp" />
+    <ClCompile Include="ImGui\Files\imgui_freetype.cpp" />
+    <ClCompile Include="ImGui\Files\imgui_impl_dx11.cpp" />
+    <ClCompile Include="ImGui\Files\imgui_impl_win32.cpp" />
+    <ClCompile Include="ImGui\Files\imgui_tables.cpp" />
+    <ClCompile Include="ImGui\Files\imgui_widgets.cpp" />
     <ClCompile Include="Src\Core\Features\MagicBullets.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <Library Include="Ext\Includes\ImGui\curl\libcurl.lib" />
-    <Library Include="Ext\Includes\ImGui\Files\freetype\win64\freetype.lib" />
+    <Library Include="ImGui\curl\libcurl.lib" />
+    <Library Include="ImGui\Files\freetype\win64\freetype.lib" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".editorconfig" />
