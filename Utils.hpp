@@ -130,7 +130,7 @@ namespace Utils {
 			int width = rect.right - rect.left;
 			int height = rect.bottom - rect.top;
 
-			DWORD dwStyle = GetWindowLongPtr( window, GWL_STYLE );
+			DWORD dwStyle = (DWORD)GetWindowLongPtr( window, GWL_STYLE );
 			if ( dwStyle & WS_BORDER ) {
 				x += 8; 
 				y += 32;

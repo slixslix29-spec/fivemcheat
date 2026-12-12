@@ -183,7 +183,7 @@ void Gui::Rendering( ) {
 
 						ImGui::PushStyleVar( ImGuiStyleVar_Alpha , Alphas [ i ] );
 
-						ImGui::GetBackgroundDrawList( )->AddCircle( ImVec2( g_Variables.g_vGameWindowCenter.x , g_Variables.g_vGameWindowCenter.y ) , Sizes [ i ] , ImGui::GetColorU32( Fov.FovColor ) , 999 );
+						ImGui::GetBackgroundDrawList( )->AddCircle( ImVec2( g_Variables.g_vGameWindowCenter.x , g_Variables.g_vGameWindowCenter.y ) , Sizes [ i ] , ImGui::GetColorU32( ImVec4( Fov.FovColor ) ) , 999 );
 
 						ImGui::PopStyleVar( );
 					}

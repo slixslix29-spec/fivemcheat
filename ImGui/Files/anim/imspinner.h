@@ -32,8 +32,8 @@
 #include <map>
 
 // imgui headers
-#include <Includes/imgui/imgui.h>
-#include <Includes/imgui/imgui_internal.h>
+#include <imgui/imgui.h>
+#include <imgui/imgui_internal.h>
 #include <ctype.h>
 
 namespace ImSpinner
@@ -1798,7 +1798,7 @@ namespace ImSpinner
             double omega = sqrt(stiffness / mass);
             double alpha = damping / (2 * mass);
             double exponent = exp(-alpha * time);
-            double cosTerm = cos(omega * sqrt(1 - alpha * alpha) * time); // Косинусная составляющая
+            double cosTerm = cos(omega * sqrt(1 - alpha * alpha) * time); // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
             return exponent * cosTerm;
         };

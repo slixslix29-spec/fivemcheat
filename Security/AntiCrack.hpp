@@ -20,7 +20,9 @@ namespace AntiCrack {
 
 #pragma region nt_struct
 
+#ifndef NT_SUCCESS
 #define NT_SUCCESS( x ) ( ( x ) >= 0 )
+#endif
 #define STATUS_INFO_LENGTH_MISMATCH 0xc0000004
 
 #define SystemHandleInformation 16
